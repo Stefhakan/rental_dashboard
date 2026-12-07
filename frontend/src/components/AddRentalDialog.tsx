@@ -74,8 +74,8 @@ function toPayload(form: FormState): PropertyCreate {
     latitude: optionalNumber(form.latitude),
     longitude: optionalNumber(form.longitude),
     distances: {
-      stefan_work_minutes: Number(form.stefan_work_minutes),
-      kim_work_minutes: Number(form.kim_work_minutes),
+      stefan_work_minutes: optionalNumber(form.stefan_work_minutes),
+      kim_work_minutes: optionalNumber(form.kim_work_minutes),
       grocery_miles: Number(form.grocery_miles),
       park_miles: Number(form.park_miles),
     },
@@ -224,14 +224,19 @@ export function AddRentalDialog({ onClose, onCreated }: AddRentalDialogProps) {
           </fieldset>
 
           <fieldset className="form-section">
-            <legend>Distances</legend>
+            <legend>
+              Distances{' '}
+              <span className="muted">
+                — leave work minutes blank to auto-calculate (driving, no traffic)
+              </span>
+            </legend>
             <div className="form-grid">
               <label className="field" htmlFor="add-stefan_work_minutes">
                 <span>Stefan work (min)</span>
                 <input
                   className="input"
                   type="number"
-                  required
+                  placeholder="Auto"
                   min={0}
                   step={1}
                   {...bind('stefan_work_minutes')}
@@ -242,7 +247,7 @@ export function AddRentalDialog({ onClose, onCreated }: AddRentalDialogProps) {
                 <input
                   className="input"
                   type="number"
-                  required
+                  placeholder="Auto"
                   min={0}
                   step={1}
                   {...bind('kim_work_minutes')}
@@ -291,7 +296,7 @@ export function AddRentalDialog({ onClose, onCreated }: AddRentalDialogProps) {
 
           <fieldset className="form-section">
             <legend>
-              Optional <span className="muted">— no coordinates means no map pin</span>
+              Optional <span className="muted">— leave coordinates blank to look them up from the address</span>
             </legend>
             <div className="form-grid">
               <label className="field" htmlFor="add-latitude">

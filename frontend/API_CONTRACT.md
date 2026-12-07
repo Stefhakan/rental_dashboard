@@ -69,7 +69,7 @@ Field notes:
 - `scores.*` — each 0-100. The UI colors them: ≥85 green, ≥70 amber, below that
   red.
 - `distances.stefan_work_minutes` / `distances.kim_work_minutes` — integer
-  minutes to each work place (hand-entered). `scores.commute` is calculated from
+  minutes to each work place (driving, free-flow, from ORS at creation, or entered by hand). `scores.commute` is calculated from
   the one named by `commute_to`. `grocery_miles` / `park_miles` —
   floats, rendered to one decimal.
 - `photo_url`, `listing_url`, `latitude`, `longitude` — nullable. A null photo
@@ -79,11 +79,24 @@ Field notes:
 Types live in [`src/types.ts`](src/types.ts) and should stay in sync with the
 Pydantic models.
 
+## `POST /api/properties`
+
+Body: `PropertyCreate` (see `src/types.ts`). `distances.stefan_work_minutes` /
+`distances.kim_work_minutes` and `latitude` / `longitude` are optional. Blank
+values are filled server-side via openrouteservice (geocoding from
+`"<address>, <neighborhood>, CA"`, driving minutes to both work places);
+supplied values always win.
+
+Responses:
+
+- `201` - the saved `Property`.
+- `409` - a property at this address is already saved (checked before any ORS call).
+- `422` - validation errors (`detail` is a list), or work minutes are missing
+  and could not be calculated (`detail` is a string; nothing is saved).
+
 ## Not yet called by the UI
 
-The **+ Add Rental** and **Settings** buttons currently show a "not wired up"
-notice. When endpoints exist (e.g. `POST /api/properties`), hook them up in
-`src/api.ts` and replace the notice handlers in `src/App.tsx`.
+Only the **Settings** button is still unwired: it shows a "not wired up" notice.
 
 ## CORS
 

@@ -11,6 +11,16 @@ Out of scope (do not add): isochrones, route lines, POI/grocery/park auto-fill, 
 - Tests use fake keys only (e.g. `"test-key"`), and every key-loading test points `RENTAL_SECRETS_FILE` at a `tmp_path` file, so the real file is never read.
 - The key must never be logged, put in an exception message, returned in any response, or sent to the frontend. All ORS calls happen server-side.
 
+## OWNER ANSWERS (2026-12-06) - these override the defaults below where they differ
+
+All open questions are RESOLVED. Proceed.
+
+1. Use the default (422 with a plain-string `detail`, nothing saved).
+2. CHANGED: the city is the listing's `neighborhood` (as in `backend/app/data.py`) and the state is always California. Geocode text is `f"{address}, {neighborhood}, CA"` with `boundary.country=US`, `size=1`, first feature accepted. Apply the same rule everywhere the backend geocodes a listing.
+3. Use the default (save silently with null coordinates).
+
+ADDITIONAL REQUIREMENT from the owner: the seed listings in `backend/app/data.py` must use ORS-determined minutes (both `stefan_work_minutes` and `kim_work_minutes`; the score already picks one by the `commute_to` selection) instead of the hand-copied TODO values. Implementation decision (made by the orchestrator to protect the API quota and keep tests offline): do NOT call ORS at app startup or import time. Instead add a one-off script `backend/scripts/refresh_seed_commutes.py` (run by the OWNER as `cd backend && uv run python scripts/refresh_seed_commutes.py`) that reuses `app.config`/`app.ors`/`app.commute` to geocode each seed (address, neighborhood, CA) and the two work places, run the Matrix call, and rewrite the minutes (and latitude/longitude, if the seeds have those fields) in `backend/app/data.py` in place, printing a per-listing summary (never the key). It must exit non-zero with a clear message, changing nothing, if no key is configured or any lookup fails. Agents must NOT run this script (it needs the real key and network). Until the owner runs it, the seed values stay as they are; remove the "# TODO: real minutes" comments only via the script's rewrite, or replace them with a comment pointing at the script. Tests must cover the script's rewrite logic with the fake ORS and a temporary copy of data.py, never the real file.
+
 ## OPEN QUESTIONS (the design below uses the **(default)**; the owner approved the overall design, so proceed with the defaults unless told otherwise)
 
 1. **Status when minutes are missing and can't be auto-calculated** (no key, ORS down/timeout, address not found, no route). **(default)** `422` with a plain-string `detail` that says why and asks for manual minutes. Nothing is saved. (Alternative: 502/503 for upstream failures.)

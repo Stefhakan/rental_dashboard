@@ -12,6 +12,14 @@ export interface Distances {
   park_miles: number
 }
 
+/** Mirrors DistancesCreate in models.py. Blank minutes = calculated by the backend (ORS driving). */
+export interface DistancesCreate {
+  stefan_work_minutes?: number | null
+  kim_work_minutes?: number | null
+  grocery_miles: number
+  park_miles: number
+}
+
 export interface Property {
   id: string
   neighborhood: string
@@ -78,7 +86,7 @@ export interface PropertyCreate {
   listing_url?: string | null
   latitude?: number | null
   longitude?: number | null
-  distances: Distances
+  distances: DistancesCreate
   neighborhood_score: number
   amenities_score: number
 }
