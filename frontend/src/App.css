@@ -874,3 +874,121 @@
     width: 130px;
   }
 }
+
+/* ------------------------------------------------------------ add rental */
+
+.dialog-wide {
+  width: min(600px, 100%);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.form-section legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.form-section legend .muted {
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.form-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+.input {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+
+.input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+  border-color: transparent;
+}
+
+.form-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.score-input {
+  display: grid;
+  grid-template-columns: 110px 1fr 36px;
+  align-items: center;
+  gap: 12px;
+}
+
+.score-input .score-label {
+  color: var(--text-muted);
+}
+
+/* Tier classes set `color`, so the slider and number follow the tier. */
+.score-slider {
+  width: 100%;
+  accent-color: currentColor;
+}
+
+.score-input .score-number {
+  text-align: right;
+}
+
+.form-error {
+  white-space: pre-line;
+}
+
+@media (max-width: 640px) {
+  .form-grid,
+  .form-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .score-input {
+    grid-template-columns: 90px 1fr 32px;
+  }
+}

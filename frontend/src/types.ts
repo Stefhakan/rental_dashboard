@@ -54,3 +54,26 @@ export interface Filters {
   catsAllowed: boolean
   sort: SortKey
 }
+
+/**
+ * What POST /api/properties accepts: no id and no computed scores, but the two
+ * hand-judged scores the backend turns into `scores.neighborhood` and
+ * `scores.amenities`. Mirrors `PropertyCreate` in backend/app/models.py.
+ */
+export interface PropertyCreate {
+  neighborhood: string
+  address: string
+  rent: number
+  bedrooms: number
+  bathrooms: number
+  sqft: number
+  cats_allowed: boolean
+  dogs_allowed: boolean
+  photo_url?: string | null
+  listing_url?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  distances: Distances
+  neighborhood_score: number
+  amenities_score: number
+}

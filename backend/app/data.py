@@ -1,9 +1,8 @@
-from models import Distances, Property
+from app.models import Distances, Property
 
 
 prop_results= [
     Property(
-        id= "Hello",
         neighborhood= "Alhambra",
         address= "88 S Garfield Ave",
         rent= 2800,
@@ -25,7 +24,6 @@ prop_results= [
         )
      ),
     Property(
-        id= "Goodbye",
         neighborhood= "Moorpark",
         address= "13747 Blue Ridge Way",
         rent= 4800,
@@ -47,7 +45,6 @@ prop_results= [
         )
     ),
     Property(
-        id= "Hej",
         neighborhood= "Pasadena",
         address= "650 E Green St",
         rent= 3200,

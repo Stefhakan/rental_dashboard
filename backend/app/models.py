@@ -1,6 +1,8 @@
-from pydantic import BaseModel, Field, computed_field
+from uuid import uuid4
 
-from scoring import (
+from pydantic import BaseModel, ConfigDict, Field, computed_field
+
+from app.scoring import (
     COMMUTE_BEST_MINUTES,
     COMMUTE_WORST_MINUTES,
     RENT_BEST,
@@ -15,30 +17,40 @@ class Scores(BaseModel):
     amenities: int
 
 class Distances(BaseModel):
-    work_minutes: int
-    grocery_miles: float
-    park_miles: float
+    work_minutes: int = Field(ge=0)
+    grocery_miles: float = Field(ge=0)
+    park_miles: float = Field(ge=0)
 
-class Property(BaseModel):
-    id: str
-    neighborhood: str
-    address: str
-    rent: int
-    bedrooms: int
-    bathrooms: float
-    sqft: int
+class PropertyCreate(BaseModel):
+    """What a client sends to create a property: no id, no computed scores."""
+
+    # Strip surrounding whitespace so "   " counts as an empty address.
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    neighborhood: str = Field(min_length=1)
+    address: str = Field(min_length=1)
+    rent: int = Field(gt=0)
+    bedrooms: int = Field(ge=0)  # 0 means a studio
+    bathrooms: float = Field(ge=0.5)
+    sqft: int = Field(gt=0)
     cats_allowed: bool
     dogs_allowed: bool
-    photo_url: str | None
-    listing_url: str | None
-    latitude: float | None
-    longitude: float | None
+    photo_url: str | None = None
+    listing_url: str | None = None
+    latitude: float | None = Field(default=None, ge=-90, le=90)
+    longitude: float | None = Field(default=None, ge=-180, le=180)
     distances: Distances
 
-    # Judged by hand. Everything else in `scores` is calculated below, so these
-    # two are inputs only - they stay out of the JSON the frontend receives.
-    neighborhood_score: int = Field(exclude=True)
-    amenities_score: int = Field(exclude=True)
+    # Judged by hand. Everything else in `scores` is calculated on Property, so
+    # these two are inputs only - they stay out of the JSON the frontend
+    # receives. Because of exclude=True, model_dump() drops them too.
+    neighborhood_score: int = Field(ge=0, le=100, exclude=True)
+    amenities_score: int = Field(ge=0, le=100, exclude=True)
+
+class Property(PropertyCreate):
+    """A stored property, as the API returns it."""
+
+    id: str = Field(default_factory=lambda: str(uuid4()))
 
     @computed_field
     @property

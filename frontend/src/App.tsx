@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 
 import './App.css'
 import { ApiError, fetchProperties } from './api'
+import { AddRentalDialog } from './components/AddRentalDialog'
 import { FilterBar, RENT_CEILING, RENT_FLOOR } from './components/FilterBar'
 import { Header } from './components/Header'
 import { PropertyCard } from './components/PropertyCard'
@@ -30,6 +31,7 @@ function App() {
   const [error, setError] = useState<string | null>(null)
   const [selected, setSelected] = useState<Property | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
+  const [adding, setAdding] = useState(false)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -64,12 +66,21 @@ function App() {
     [],
   )
 
+  const closeAddRental = useCallback(() => setAdding(false), [])
+
+  const handleCreated = useCallback((property: Property) => {
+    setAdding(false)
+    setNotice(`Added ${property.address}.`)
+    // Filtering, sorting and the saved total all happen on the server, so
+    // fetch the list again rather than inserting the new property locally.
+    // A fresh object re-runs the fetch effect with the same filters.
+    setFilters((current) => ({ ...current }))
+  }, [])
+
   return (
     <div className="app">
       <Header
-        onAddRental={() =>
-          setNotice('Adding a rental is not wired up to the API yet.')
-        }
+        onAddRental={() => setAdding(true)}
         onOpenSettings={() => setNotice('Settings are not built yet.')}
       />
 
@@ -171,6 +182,10 @@ function App() {
           </div>
         )}
       </main>
+
+      {adding && (
+        <AddRentalDialog onClose={closeAddRental} onCreated={handleCreated} />
+      )}
 
       {selected && (
         <PropertyDetails
