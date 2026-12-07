@@ -23,6 +23,14 @@ class Distances(BaseModel):
     grocery_miles: float = Field(ge=0)
     park_miles: float = Field(ge=0)
 
+class DistancesCreate(BaseModel):
+    """Distances a client sends: blank work minutes are auto-calculated."""
+
+    stefan_work_minutes: int | None = Field(default=None, ge=0)
+    kim_work_minutes: int | None = Field(default=None, ge=0)
+    grocery_miles: float = Field(ge=0)
+    park_miles: float = Field(ge=0)
+
 class PropertyCreate(BaseModel):
     """What a client sends to create a property: no id, no computed scores."""
 
@@ -41,7 +49,7 @@ class PropertyCreate(BaseModel):
     listing_url: str | None = None
     latitude: float | None = Field(default=None, ge=-90, le=90)
     longitude: float | None = Field(default=None, ge=-180, le=180)
-    distances: Distances
+    distances: DistancesCreate
 
     # Judged by hand. Everything else in `scores` is calculated on Property, so
     # these two are inputs only - they stay out of the JSON the frontend
@@ -53,6 +61,9 @@ class Property(PropertyCreate):
     """A stored property, as the API returns it."""
 
     id: str = Field(default_factory=lambda: str(uuid4()))
+
+    # Stored properties always have both commute minutes filled in.
+    distances: Distances
 
     # Which work place the commute score uses. Set per request by the endpoint,
     # never by clients, so it stays out of the JSON (like the hand scores).

@@ -1,5 +1,7 @@
 from typing import Annotated
-from fastapi import FastAPI, HTTPException, Query, status
+from fastapi import Depends, FastAPI, HTTPException, Query, status
+from app.commute import CommuteUnavailable, locate_and_route
+from app.ors import OrsClient, get_ors_client
 from app.models import Property, PropertyCreate, PropertyListResponse
 from app.data import prop_results
 from app.workplaces import DEFAULT_WORKPLACE, WorkPlace
@@ -62,7 +64,10 @@ def normalize_address(address: str) -> str:
     response_model=Property,
     status_code=status.HTTP_201_CREATED,
 )
-def post_property(new_property: PropertyCreate):
+def post_property(
+    new_property: PropertyCreate,
+    ors: Annotated[OrsClient | None, Depends(get_ors_client)],
+):
     address = normalize_address(new_property.address)
     if any(normalize_address(p.address) == address for p in prop_results):
         raise HTTPException(
@@ -70,8 +75,26 @@ def post_property(new_property: PropertyCreate):
             detail="A property at this address is already saved.",
         )
 
+    try:
+        located = locate_and_route(new_property, ors)
+    except CommuteUnavailable as exc:
+        raise HTTPException(
+            status_code=422,
+            detail=(
+                f"Could not calculate commute minutes automatically ({exc.reason}). "
+                "Enter the Stefan work and Kim work minutes by hand."
+            ),
+        )
+
     # dict() rather than model_dump(): model_dump() would drop the hand scores,
     # which are marked exclude=True.
-    stored = Property(**dict(new_property))
+    stored = Property(
+        **{
+            **dict(new_property),
+            "latitude": located.latitude,
+            "longitude": located.longitude,
+            "distances": located.distances,
+        }
+    )
     prop_results.append(stored)
     return stored
