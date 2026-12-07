@@ -1,5 +1,6 @@
 import { formatRent } from '../format'
 import type { Filters, SortKey, ViewMode } from '../types'
+import { WORKPLACES } from '../workplaces'
 import { RangeSlider } from './RangeSlider'
 
 export const RENT_FLOOR = 500
@@ -91,6 +92,24 @@ export function FilterBar({
       </div>
 
       <div className="filter-row filter-row-secondary">
+        <div className="filter">
+          <span className="filter-label">Commute to</span>
+          <div className="segmented" role="group" aria-label="Commute to">
+            {WORKPLACES.map((place) => (
+              <button
+                key={place.value}
+                type="button"
+                className="segment"
+                title={place.address}
+                aria-pressed={filters.commuteTo === place.value}
+                onClick={() => patch({ commuteTo: place.value })}
+              >
+                {place.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <div className="filter">
           <label className="filter-label" htmlFor="sort">
             Sort by

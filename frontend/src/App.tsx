@@ -17,6 +17,7 @@ const DEFAULT_FILTERS: Filters = {
   minBedrooms: 2,
   catsAllowed: true,
   sort: 'overall',
+  commuteTo: 'stefan-work',
 }
 
 /** Wait this long after the last filter change before hitting the API. */

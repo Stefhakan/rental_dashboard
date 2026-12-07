@@ -17,7 +17,8 @@ interface FormState {
   sqft: string
   cats_allowed: boolean
   dogs_allowed: boolean
-  work_minutes: string
+  stefan_work_minutes: string
+  kim_work_minutes: string
   grocery_miles: string
   park_miles: string
   latitude: string
@@ -42,7 +43,8 @@ const EMPTY_FORM: FormState = {
   sqft: '',
   cats_allowed: false,
   dogs_allowed: false,
-  work_minutes: '',
+  stefan_work_minutes: '',
+  kim_work_minutes: '',
   grocery_miles: '',
   park_miles: '',
   latitude: '',
@@ -72,7 +74,8 @@ function toPayload(form: FormState): PropertyCreate {
     latitude: optionalNumber(form.latitude),
     longitude: optionalNumber(form.longitude),
     distances: {
-      work_minutes: Number(form.work_minutes),
+      stefan_work_minutes: Number(form.stefan_work_minutes),
+      kim_work_minutes: Number(form.kim_work_minutes),
       grocery_miles: Number(form.grocery_miles),
       park_miles: Number(form.park_miles),
     },
@@ -222,16 +225,27 @@ export function AddRentalDialog({ onClose, onCreated }: AddRentalDialogProps) {
 
           <fieldset className="form-section">
             <legend>Distances</legend>
-            <div className="form-grid form-grid-3">
-              <label className="field" htmlFor="add-work_minutes">
-                <span>Work (min)</span>
+            <div className="form-grid">
+              <label className="field" htmlFor="add-stefan_work_minutes">
+                <span>Stefan work (min)</span>
                 <input
                   className="input"
                   type="number"
                   required
                   min={0}
                   step={1}
-                  {...bind('work_minutes')}
+                  {...bind('stefan_work_minutes')}
+                />
+              </label>
+              <label className="field" htmlFor="add-kim_work_minutes">
+                <span>Kim work (min)</span>
+                <input
+                  className="input"
+                  type="number"
+                  required
+                  min={0}
+                  step={1}
+                  {...bind('kim_work_minutes')}
                 />
               </label>
               <label className="field" htmlFor="add-grocery_miles">

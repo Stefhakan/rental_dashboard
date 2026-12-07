@@ -33,5 +33,5 @@ def new_property():
         "dogs_allowed": False,
         "neighborhood_score": 80,
         "amenities_score": 90,
-        "distances": {"work_minutes": 30, "grocery_miles": 0.5, "park_miles": 1.2},
+        "distances": {"stefan_work_minutes": 30, "kim_work_minutes": 60, "grocery_miles": 0.5, "park_miles": 1.2},
     }

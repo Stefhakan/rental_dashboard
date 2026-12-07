@@ -2,6 +2,7 @@ from typing import Annotated
 from fastapi import FastAPI, HTTPException, Query, status
 from app.models import Property, PropertyCreate, PropertyListResponse
 from app.data import prop_results
+from app.workplaces import DEFAULT_WORKPLACE, WorkPlace
 
 app = FastAPI()
 
@@ -13,6 +14,7 @@ def get_property(
     min_bedrooms: Annotated[int, Query()],
     cats_allowed: Annotated[bool, Query()] = None,
     sort: Annotated[str, Query()] = 'overall',
+    commute_to: Annotated[WorkPlace, Query()] = DEFAULT_WORKPLACE,
 ):
     
     proper_list= []
@@ -20,7 +22,10 @@ def get_property(
     for i in prop_results:
         if i.rent >= min_rent and i.rent <= max_rent and i.bedrooms >= min_bedrooms and (cats_allowed is None or i.cats_allowed):
             proper_list.append(i)
-    
+
+    # Copies, so the stored objects in prop_results are never mutated.
+    proper_list = [p.model_copy(update={"commute_to": commute_to}) for p in proper_list]
+
     if sort == "overall":
         new_list_sorted = sorted(proper_list, key=lambda o: o.overall, reverse=True)
     elif sort == "price":

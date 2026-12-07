@@ -93,8 +93,12 @@ export function PropertyDetails({ property, onClose }: PropertyDetailsProps) {
             <dd>{pets.length > 0 ? pets.join(' & ') : 'None'}</dd>
           </div>
           <div>
-            <dt>Work</dt>
-            <dd>{formatMinutes(property.distances.work_minutes)}</dd>
+            <dt>Stefan work</dt>
+            <dd>{formatMinutes(property.distances.stefan_work_minutes)}</dd>
+          </div>
+          <div>
+            <dt>Kim work</dt>
+            <dd>{formatMinutes(property.distances.kim_work_minutes)}</dd>
           </div>
           <div>
             <dt>Grocery</dt>

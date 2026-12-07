@@ -6,7 +6,8 @@ export interface Scores {
 }
 
 export interface Distances {
-  work_minutes: number
+  stefan_work_minutes: number
+  kim_work_minutes: number
   grocery_miles: number
   park_miles: number
 }
@@ -45,6 +46,9 @@ export type SortKey =
   | 'neighborhood'
   | 'amenities'
 
+/** Mirrors `WorkPlace` in backend/app/workplaces.py. */
+export type WorkPlace = 'stefan-work' | 'kim-work'
+
 export type ViewMode = 'cards' | 'map' | 'table'
 
 export interface Filters {
@@ -53,6 +57,7 @@ export interface Filters {
   minBedrooms: number
   catsAllowed: boolean
   sort: SortKey
+  commuteTo: WorkPlace
 }
 
 /**

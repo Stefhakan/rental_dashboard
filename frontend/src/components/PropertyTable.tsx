@@ -41,7 +41,10 @@ export function PropertyTable({
               Amen.
             </th>
             <th scope="col" className="num">
-              Work
+              Stefan
+            </th>
+            <th scope="col" className="num">
+              Kim
             </th>
             <th scope="col" className="num">
               Grocery
@@ -78,7 +81,10 @@ export function PropertyTable({
               <td className="num">{property.scores.neighborhood}</td>
               <td className="num">{property.scores.amenities}</td>
               <td className="num">
-                {formatMinutes(property.distances.work_minutes)}
+                {formatMinutes(property.distances.stefan_work_minutes)}
+              </td>
+              <td className="num">
+                {formatMinutes(property.distances.kim_work_minutes)}
               </td>
               <td className="num">
                 {formatMiles(property.distances.grocery_miles)}

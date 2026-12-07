@@ -9,6 +9,7 @@ from app.scoring import (
     RENT_WORST,
     score_between,
 )
+from app.workplaces import DEFAULT_WORKPLACE, WorkPlace
 
 class Scores(BaseModel):
     commute: int
@@ -17,7 +18,8 @@ class Scores(BaseModel):
     amenities: int
 
 class Distances(BaseModel):
-    work_minutes: int = Field(ge=0)
+    stefan_work_minutes: int = Field(ge=0)
+    kim_work_minutes: int = Field(ge=0)
     grocery_miles: float = Field(ge=0)
     park_miles: float = Field(ge=0)
 
@@ -52,12 +54,21 @@ class Property(PropertyCreate):
 
     id: str = Field(default_factory=lambda: str(uuid4()))
 
+    # Which work place the commute score uses. Set per request by the endpoint,
+    # never by clients, so it stays out of the JSON (like the hand scores).
+    commute_to: WorkPlace = Field(default=DEFAULT_WORKPLACE, exclude=True)
+
+    def commute_minutes(self) -> int:
+        if self.commute_to == "stefan-work":
+            return self.distances.stefan_work_minutes
+        return self.distances.kim_work_minutes
+
     @computed_field
     @property
     def scores(self) -> Scores:
         return Scores(
             commute=score_between(
-                self.distances.work_minutes,
+                self.commute_minutes(),
                 COMMUTE_BEST_MINUTES,
                 COMMUTE_WORST_MINUTES,
             ),

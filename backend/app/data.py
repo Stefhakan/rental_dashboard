@@ -18,7 +18,8 @@ prop_results= [
         neighborhood_score= 74,
         amenities_score= 84,
         distances= Distances(
-            work_minutes= 45,
+            stefan_work_minutes= 45,
+            kim_work_minutes= 45,  # TODO: real minutes
             grocery_miles= 3,
             park_miles= 10,
         )
@@ -39,7 +40,8 @@ prop_results= [
         neighborhood_score= 87,
         amenities_score= 79,
         distances= Distances(
-            work_minutes= 45,
+            stefan_work_minutes= 45,
+            kim_work_minutes= 45,  # TODO: real minutes
             grocery_miles= 3,
             park_miles= 10,
         )
@@ -60,7 +62,8 @@ prop_results= [
         neighborhood_score= 97,
         amenities_score= 89,
         distances= Distances(
-            work_minutes= 5,
+            stefan_work_minutes= 5,
+            kim_work_minutes= 5,  # TODO: real minutes
             grocery_miles= 3,
             park_miles= 10,
         )

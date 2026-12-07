@@ -28,6 +28,8 @@ function buildQuery(filters: Filters): string {
     min_bedrooms: String(filters.minBedrooms),
     sort: filters.sort,
   })
+  // Always sent: unlike cats_allowed, it always has a value.
+  params.set('commute_to', filters.commuteTo)
   // Only constrain on pets when the filter is actually on, so the backend can
   // treat an absent param as "don't care".
   if (filters.catsAllowed) params.set('cats_allowed', 'true')

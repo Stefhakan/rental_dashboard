@@ -17,6 +17,7 @@ The only endpoint the homepage calls.
 | `min_bedrooms` | int    | Inclusive; `0` means "any".                                                        |
 | `cats_allowed` | bool   | **Only sent when the filter is on.** Absent means "don't care".                    |
 | `sort`         | string | One of `overall`, `price`, `commute`, `neighborhood`, `amenities`. Descending.      |
+| `commute_to`   | string | `stefan-work` or `kim-work`; optional, default `stefan-work`; always sent by the UI. Picks which work place `scores.commute` (so `overall`) and commute/overall sorting use. Anything else is a 422. |
 
 ### Response
 
@@ -47,7 +48,8 @@ The only endpoint the homepage calls.
         "amenities": 94
       },
       "distances": {
-        "work_minutes": 31,
+        "stefan_work_minutes": 31,
+        "kim_work_minutes": 52,
         "grocery_miles": 0.3,
         "park_miles": 0.4
       }
@@ -66,7 +68,9 @@ Field notes:
   not recompute it from `scores`.
 - `scores.*` — each 0-100. The UI colors them: ≥85 green, ≥70 amber, below that
   red.
-- `distances.work_minutes` — integer minutes. `grocery_miles` / `park_miles` —
+- `distances.stefan_work_minutes` / `distances.kim_work_minutes` — integer
+  minutes to each work place (hand-entered). `scores.commute` is calculated from
+  the one named by `commute_to`. `grocery_miles` / `park_miles` —
   floats, rendered to one decimal.
 - `photo_url`, `listing_url`, `latitude`, `longitude` — nullable. A null photo
   renders a placeholder; null coordinates drop the listing from the map view.

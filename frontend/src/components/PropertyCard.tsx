@@ -84,9 +84,18 @@ export function PropertyCard({ property, onViewDetails }: PropertyCardProps) {
             <span className="distance-icon" aria-hidden="true">
               🚗
             </span>
-            <span className="distance-label">Work</span>
+            <span className="distance-label">Stefan work</span>
             <span className="distance-value">
-              {formatMinutes(distances.work_minutes)}
+              {formatMinutes(distances.stefan_work_minutes)}
+            </span>
+          </li>
+          <li>
+            <span className="distance-icon" aria-hidden="true">
+              🚗
+            </span>
+            <span className="distance-label">Kim work</span>
+            <span className="distance-value">
+              {formatMinutes(distances.kim_work_minutes)}
             </span>
           </li>
           <li>
